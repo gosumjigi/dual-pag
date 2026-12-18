@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Dual-PAG Project Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dual-PAG: bidirectional perturbed-attention guidance for reducing source residue in inversion-free video editing, shown on five editors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --wash: #ffffff;
+    --ink: #122622;
+    --muted: #465f58;
+    --rule: #cedbd4;
+    --accent: #087361;
+    --accent-ink: #ffffff;
+    --accent-soft: #d8ebe4;
+    --frame: #172622;
+    --plate: #ffffff;
+    --display: "Manrope", Arial, sans-serif;
+    --text: "Instrument Sans", Arial, sans-serif;
+    --mono: ui-monospace, "DejaVu Sans Mono", monospace;
+    --page: 1232px;
+    --gutter: clamp(16px, 4.4vw, 72px);
+    --film-gap: clamp(12px, 1.7vw, 24px);
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #111c19; --surface: #172521; --wash: #172a24;
+      --ink: #eaf4ee; --muted: #b1c6ba; --rule: #344c43;
+      --accent: #76dcc1; --accent-ink: #10241b; --accent-soft: #263e34;
+      --frame: #0a1410; --plate: #ffffff;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #111c19; --surface: #172521; --wash: #172a24;
+    --ink: #eaf4ee; --muted: #b1c6ba; --rule: #344c43;
+    --accent: #76dcc1; --accent-ink: #10241b; --accent-soft: #263e34;
+    --frame: #0a1410; --plate: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.58 var(--text); }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p, figure { margin: 0; }
+  a { color: inherit; }
+  button { color: inherit; font: inherit; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(var(--page), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+  .site-bar { border-bottom: 1px solid var(--rule); }
+  .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; }
+  .brand { font: 800 .96rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+  .brand span { color: var(--accent); }
+  .jump { display: flex; flex-wrap: wrap; gap: 5px clamp(11px, 2vw, 26px); }
+  .jump a { color: var(--muted); font-size: .84rem; font-weight: 600; text-decoration: none; }
+  .jump a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .hero { padding-block: clamp(35px, 5.2vw, 74px) clamp(36px, 6vw, 64px); }
+  .hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .hero h1 { margin-block: 8px 0; font: 800 clamp(4rem, 9.2vw, 8.5rem)/.94 var(--display); letter-spacing: -.087em; }
+  .dash { color: var(--accent); }
+  .subtitle { max-width: 34ch; margin-inline: auto; font: 600 clamp(1.33rem, 2.55vw, 2.45rem)/1.12 var(--display); letter-spacing: -.045em; }
+  .byline { margin-top: .6rem; color: var(--muted); font-size: .84rem; }
+  .tldr { max-width: 56ch; margin: .9rem auto 0; color: var(--muted); font-size: 1.05rem; }
+  .comparison { position: relative; margin: clamp(30px, 3vw, 40px) auto 0; }
+  .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--film-gap); align-items: start; }
+  .split-labels { display: flex; justify-content: space-between; gap: 8px; }
+  .column-label { display: block; margin-bottom: 9px; color: var(--muted); font-size: clamp(.73rem, 1.3vw, .89rem); font-weight: 600; }
+  .column-label.dual { color: var(--accent); font-weight: 700; }
+  .hero-film { display: grid; gap: 18px; }
+  .hero-film .column-label { font-size: clamp(.82rem, 1.25vw, 1rem); }
+  .hero-below { display: grid; grid-template-columns: clamp(150px, 26%, 320px) minmax(0, 1fr); gap: 10px clamp(16px, 2.4vw, 32px); align-items: start; }
+  .hero-meta { display: grid; gap: 4px; min-width: 0; padding-top: 26px; }
+  .hero-meta .hero-prompt { margin-top: 8px; }
+  .image-frame {
+    aspect-ratio: 832 / 480; overflow: hidden; border-radius: var(--radius); background-color: var(--frame);
+    background-size: 300% 100%; background-repeat: no-repeat;
+  }
+  .stage {
+    --split: 50%;
+    position: relative; aspect-ratio: 832 / 480; overflow: hidden; border-radius: var(--radius);
+    background: var(--frame); cursor: ew-resize; touch-action: pan-y;
+  }
+  .stage .image-frame { position: absolute; inset: 0; border-radius: 0; pointer-events: none; }
+  .source-frame { background-position: 0 0; }
+  .baseline-frame { background-position: 50% 0; }
+  .dual-frame { background-position: 100% 0; clip-path: inset(0 0 0 var(--split)); }
+  .split-line {
+    position: absolute; left: var(--split); inset-block: 0; width: 2px; transform: translateX(-50%);
+    background: var(--plate); box-shadow: 0 0 4px var(--frame); pointer-events: none;
+  }
+  .split-knob {
+    position: absolute; top: 50%; left: clamp(28px, var(--split), calc(100% - 28px));
+    width: 44px; height: 44px; transform: translate(-50%, -50%); display: flex;
+    align-items: center; justify-content: center; gap: 5px; padding: 0;
+    border: 1px solid var(--rule); border-radius: 50%; background: var(--surface);
+    color: var(--accent); box-shadow: 0 1px 6px var(--frame); cursor: ew-resize;
+  }
+  .split-knob::before, .split-knob::after {
+    content: ""; width: 7px; height: 7px; border-block-start: 2px solid; border-inline-start: 2px solid;
+  }
+  .split-knob::before { transform: rotate(-45deg); }
+  .split-knob::after { transform: rotate(135deg); }
+  .image-frame canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
+  .image-frame.has-frame canvas { visibility: visible; }
+  .hero-media { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; pointer-events: none; transform: translateX(-33.3333%); }
+  .baseline-frame canvas { display: none; }
+  .compare-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 15px; margin-top: 12px; }
+  .case-name { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+  .model-tag {
+    display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font: 700 .95rem/1.2 var(--display); letter-spacing: -.01em; white-space: nowrap;
+  }
+  .edit-name { color: var(--ink); font: 700 clamp(1.2rem, 1.9vw, 1.55rem)/1.25 var(--display); letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .edit-name .arrow { color: var(--accent); margin-inline: .28em; }
+  .case-footer .model-tag { font-size: .85rem; padding: 3px 9px; }
+  .case-footer .edit-name { font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+  .hero-transport { display: flex; align-items: center; gap: 6px; }
+  .control, .filter {
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); min-height: 36px;
+    padding: 0 11px; cursor: pointer; font-size: .8rem; font-weight: 600;
+  }
+  .control:not(:disabled):hover, .filter:hover { border-color: var(--accent); color: var(--accent); }
+  .control.primary { min-width: 76px; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .control.primary:hover { background: var(--accent-soft); color: var(--accent); }
+  .control.icon { min-width: 34px; padding: 0 6px; }
+  .hero-prompt { margin-top: 16px; max-width: 92ch; }
+  .prompt-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .prompt-text {
+    color: var(--ink); font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.55;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+  .hero-prompt.open .prompt-text { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+  .prompt-toggle { margin-top: 4px; padding: 2px 0; border: 0; background: none; color: var(--accent); font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .prompt-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .reel {
+    display: flex; gap: 6px; overflow-x: auto; margin-top: 12px;
+    padding: 5px 5px 8px; scrollbar-width: thin;
+  }
+  .thumbnail {
+    flex: 0 0 70px; aspect-ratio: 720 / 416; padding: 0; border: 0; border-radius: 5px;
+    background: var(--frame) no-repeat right center / 300% 100%; cursor: pointer;
+  }
+  .thumbnail[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .thumbnail:focus-visible { outline-offset: 3px; }
+  .editorial-section { padding-block: clamp(44px, 7vw, 96px); border-top: 1px solid var(--rule); }
+  .section-head { max-width: 64ch; }
+  .section-head h2 { margin: 6px 0 14px; font: 700 clamp(2rem, 4.2vw, 3.6rem)/1.02 var(--display); letter-spacing: -.059em; }
+  .section-head > p { color: var(--muted); }
+  .gallery-controls { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-top: 25px; }
+  .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .filter { background: transparent; }
+  .filter[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  /* Results: a drifting film strip of Dual-PAG outputs, then a tabbed wall of wipe comparisons (Baseline | Dual-PAG, source inset). */
+  #idea .section-head { max-width: none; }
+  .abstract-text { max-width: none; color: var(--ink) !important; font-size: clamp(1.02rem, 1.25vw, 1.12rem); line-height: 1.72; text-align: justify; hyphens: auto; }
+  .results .section-head { max-width: 70ch; }
+  .marquee {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: clamp(28px, 3.4vw, 44px); overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent);
+  }
+  /* The strip is moved by script: slow drift, fast glide while the pointer rests near either side, drag on touch. */
+  .marquee { position: relative; touch-action: pan-y; cursor: grab; }
+  .marquee.dragging { cursor: grabbing; }
+  .marquee-row { min-width: 0; overflow: hidden; }
+  .marquee-track { display: flex; width: max-content; will-change: transform; }
+  .edge {
+    position: absolute; z-index: 2; top: 0; bottom: 22px; width: min(22%, 260px); display: flex; align-items: center;
+    pointer-events: none; opacity: 0; transition: opacity .3s;
+  }
+  .edge.left { left: 0; justify-content: flex-start; padding-left: clamp(18px, 4vw, 64px); }
+  .edge.right { right: 0; justify-content: flex-end; padding-right: clamp(18px, 4vw, 64px); }
+  .edge::before {
+    content: ""; display: block; width: 42px; height: 42px; border-radius: 50%; background: var(--surface);
+    box-shadow: 0 6px 18px -8px var(--frame); transition: transform .3s;
+  }
+  .edge::after {
+    content: ""; position: absolute; width: 10px; height: 10px; border-top: 2.5px solid var(--accent); border-left: 2.5px solid var(--accent);
+  }
+  .edge.left::after { left: calc(clamp(18px, 4vw, 64px) + 17px); transform: rotate(-45deg); }
+  .edge.right::after { right: calc(clamp(18px, 4vw, 64px) + 17px); transform: rotate(135deg); }
+  .marquee:hover .edge { opacity: .55; }
+  .marquee .edge.on { opacity: 1; }
+  .edge.on::before { transform: scale(1.12); }
+  .tile {
+    flex: none; display: grid; gap: 7px; width: clamp(176px, 15vw, 236px); margin-right: 14px; padding: 0;
+    border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  }
+  .tile-img { position: relative; display: block; aspect-ratio: 720 / 416; overflow: hidden; border-radius: 7px; background: var(--frame); }
+  .tile-img img {
+    position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; pointer-events: none;
+    transform: translateX(-66.6667%);
+  }
+  .tile-img video {
+    position: absolute; top: 0; left: 0; width: 200%; max-width: none; height: 100%; pointer-events: none;
+    transform: translateX(-50%);
+  }
+  .tile:hover .tile-img img, .tile:focus-visible .tile-img img { transform: translateX(-33.3333%); }
+  .tile:hover .tile-img video, .tile:focus-visible .tile-img video { transform: translateX(0); }
+  .tile-cap { display: flex; align-items: baseline; gap: 8px; min-width: 0; color: var(--muted); font-size: .76rem; }
+  .tile-cap .name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tile-cap b { margin-right: .4em; color: var(--accent); font-weight: 700; }
+  .tile-state { flex: none; margin-left: auto; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .tile-state .b, .tile:hover .tile-state .d, .tile:focus-visible .tile-state .d { display: none; }
+  .tile-state .d { color: var(--accent); }
+  .tile:hover .tile-state .b, .tile:focus-visible .tile-state .b { display: inline; }
+  .results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 26px; margin-top: clamp(38px, 4.6vw, 60px); }
+  .tabs { position: relative; display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); }
+  .tab {
+    position: relative; z-index: 1; padding: 8px 16px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+    color: var(--muted); font: 700 .94rem/1.2 var(--display); letter-spacing: -.01em; transition: color .3s;
+  }
+  .tab span { margin-left: 7px; font: 600 .78rem/1 var(--text); font-variant-numeric: tabular-nums; opacity: .85; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--accent-ink); }
+  .tab-ink {
+    position: absolute; z-index: 0; top: 0; left: 0; width: 0; height: 0; border-radius: 999px; background: var(--accent);
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1);
+  }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--muted); font-size: .84rem; font-weight: 600; }
+  .legend .dual { color: var(--accent); }
+  .legend-line { width: 38px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--muted) 50%, var(--accent) 50%); }
+  .legend-note { font-weight: 500; font-size: .8rem; }
+  .compare-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 30px) clamp(14px, 1.6vw, 22px); margin-top: 24px; }
+  .ccard { display: grid; gap: 9px; min-width: 0; animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+  .ccard-media {
+    position: relative; overflow: hidden; aspect-ratio: 720 / 416; border-radius: 9px; background: var(--frame);
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s;
+  }
+  .ccard-media canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; cursor: ew-resize; touch-action: pan-y; }
+  .ccard-media video { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; pointer-events: none; transform: translateX(-33.3333%); }
+  .ccard:hover .ccard-media { transform: translateY(-3px); box-shadow: 0 14px 28px -18px var(--frame); }
+  .ccard.flash .ccard-media { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 25%, 60% { box-shadow: 0 0 0 4px var(--accent); } }
+  .ccard figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+  .ccard .edit { min-width: 0; font: 700 clamp(.98rem, 1.15vw, 1.08rem)/1.3 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .ccard .edit .arrow { color: var(--accent); margin-inline: .32em; }
+  .ccard .who { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  .ccard .who .model-tag { padding: 2px 8px; font-size: .72rem; }
+  .ccard .task { flex: none; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+  .more-row { display: flex; justify-content: center; margin-top: 30px; }
+  .more-row .control { min-height: 42px; padding-inline: 20px; border-radius: 999px; font-size: .88rem; }
+  .debug-panel {
+    position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 20; margin: 0; padding: 10px 12px;
+    border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 12px/1.5 var(--mono); white-space: pre-wrap;
+  }
+  @media (max-width: 980px) { .compare-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .compare-wall { grid-template-columns: minmax(0, 1fr); }
+    .tabs { border-radius: 18px; }
+    .tile { width: 158px; }
+  }
+  /* Overview video: poster with a play pill in the empty band under the title; fetched whole on the first click. */
+  .intro-player { margin-top: clamp(24px, 3vw, 36px); }
+  .intro-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: #0d1117; }
+  .intro-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .intro-play {
+    position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer;
+    transition: background .3s;
+  }
+  .intro-play:hover, .intro-play:focus-visible { background: rgba(13, 17, 23, .18); }
+  .intro-play:disabled { cursor: progress; opacity: 1; }
+  .intro-pill {
+    position: absolute; left: 50%; top: 54.6%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px;
+    padding: clamp(6px, .8vw, 10px) clamp(14px, 1.6vw, 20px) clamp(6px, .8vw, 10px) clamp(10px, 1.2vw, 14px);
+    border-radius: 999px; background: #087361; color: #ffffff; white-space: nowrap;
+    font: 700 clamp(.78rem, 1.15vw, 1rem)/1.2 var(--display); letter-spacing: -.01em;
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .7); transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+  }
+  .intro-play:hover .intro-pill { transform: translate(-50%, -50%) scale(1.05); }
+  .intro-pill::before {
+    content: ""; width: 0; height: 0; margin-left: 4px;
+    border-block: clamp(5px, .6vw, 7px) solid transparent; border-left: clamp(8px, 1vw, 11px) solid currentColor;
+  }
+  .intro-pill .time { font-weight: 600; opacity: .8; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    /* The gap under the poster title is too thin on phones: dim the poster and center the pill. */
+    .intro-play, .intro-play:hover { background: rgba(13, 17, 23, .55); }
+    .intro-pill { top: 50%; }
+  }
+  .intro-progress { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 4px; background: rgba(255, 255, 255, .16); }
+  .intro-progress span { display: block; width: calc(var(--p, 0) * 100%); height: 100%; background: #76dcc1; transition: width .2s; }
+  .atlas {
+    display: block; width: 100%; aspect-ratio: 2160 / 416; border-radius: var(--radius);
+    background: var(--frame); cursor: pointer; object-fit: contain;
+  }
+  .case-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 37px; }
+  .case-actions { display: flex; gap: 5px; flex: none; }
+  .case-actions button { border-color: transparent; background: transparent; min-width: 29px; min-height: 29px; padding: 0; font-size: .88rem; }
+  .empty-state { margin-top: 18px; color: var(--muted); }
+  .quiet { background: var(--wash); }
+  .method-figure { margin-top: 30px; }
+  .plate { background: var(--plate); border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(5px, 1.6vw, 22px); }
+  .plate img { display: block; width: 100%; max-width: none; height: auto; }
+  .figcap { margin-top: 12px; color: var(--muted); font-size: .82rem; }
+  .section-head .result-summary {
+    margin-top: 20px; padding-inline-start: 14px; border-inline-start: 2px solid var(--accent);
+    color: var(--ink); font-size: 1.06rem;
+  }
+  .result-summary strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .bib { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(14px, 2vw, 22px); }
+  .bib-actions { display: flex; justify-content: flex-end; margin-bottom: 9px; }
+  .bib pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.6 var(--mono); }
+  footer { border-top: 1px solid var(--rule); padding-block: 25px 42px; color: var(--muted); font-size: .81rem; }
+  @media (max-width: 760px) {
+    .bar-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 7px; padding-block: 12px; }
+    .hero-head { gap: 11px; }
+    .hero h1 { font-size: clamp(3.6rem, 14vw, 5.2rem); }
+    .byline { margin-top: .55rem; }
+  }
+  @media (max-width: 520px) {
+    :root { --gutter: 16px; }
+    .compare-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .hero-below { grid-template-columns: 42% minmax(0, 1fr); }
+    .hero-meta { padding-top: 22px; }
+    .comparison { margin-top: 24px; }
+    .compare-caption { column-gap: 8px; }
+    .column-label { margin-bottom: 5px; }
+    .case-footer { min-height: 33px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+
+
+
+
+
+
+
+<header class="site-bar" id="top">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top">Dual<span>-</span>PAG</a>
+    <nav class="jump" aria-label="Sections">
+      <a href="#compare">Compare</a><a href="#video">Video</a><a href="#idea">Abstract</a><a href="#gallery">Results</a>
+      <a href="#method">Method</a><a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="compare" class="hero wrap" aria-labelledby="title">
+    <div class="hero-head">
+      <h1 id="title">Dual<span class="dash">-</span>PAG</h1>
+      <div>
+        <p class="subtitle">Bidirectional Perturbed-Attention Guidance for Residue-Free Video Editing</p>
+        <p class="byline">Anonymous submission</p>
+      </div>
+    </div>
+    <figure class="comparison" aria-label="Dual-PAG on and off video comparison">
+      <!-- 11-27 (user): one main scene in one large frame with a Baseline | Dual-PAG divider (as in the result cards),
+           source video small underneath. The divider follows the pointer, drags on touch, and sweeps slowly while idle. -->
+      <div class="hero-film" id="hero-film" role="group">
+        <div class="monitor">
+          <div class="split-labels">
+            <span class="column-label">Baseline</span>
+            <span class="column-label dual">Dual-PAG</span>
+          </div>
+          <div class="stage" id="stage">
+            <div class="image-frame baseline-frame" data-slot="1"><canvas width="832" height="480" aria-hidden="true"></canvas></div>
+            <div class="image-frame dual-frame" data-slot="2"><canvas width="832" height="480" aria-hidden="true"></canvas></div>
+            <div id="divider" class="split-line" aria-hidden="true"></div>
+            <button id="knob" class="split-knob" type="button" role="slider"
+              aria-label="Baseline share of the comparison" aria-valuemin="0" aria-valuemax="100"
+              aria-valuenow="50" aria-valuetext="50% Baseline, 50% Dual-PAG"></button>
+          </div>
+        </div>
+        <div class="hero-below">
+          <div class="source-view">
+            <span class="column-label">Source</span>
+            <div class="image-frame source-frame" data-slot="0"><canvas width="832" height="480" aria-label="Source video"></canvas></div>
+          </div>
+          <div class="hero-meta">
+            <span id="hero-name" class="case-name" aria-live="polite"></span>
+            <div class="hero-prompt" id="hero-prompt-box">
+              <span class="prompt-label">Target prompt</span>
+              <p class="prompt-text" id="hero-prompt"></p>
+              <button class="prompt-toggle" id="prompt-toggle" type="button" aria-expanded="false" aria-controls="hero-prompt" hidden>Show full prompt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <video class="hero-media" id="hero-media" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <figcaption>
+        <div class="hero-transport" role="group" aria-label="Comparison playback and selection" hidden>
+          <button class="control icon" id="previous" type="button" aria-label="Previous example">←</button>
+          <button class="control icon" id="next" type="button" aria-label="Next example">→</button>
+        </div>
+        <div id="reel" class="reel" role="group" aria-label="Choose a comparison example" hidden></div>
+        <p class="empty-state" id="hero-error" role="status" hidden>Video unavailable.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="video" class="editorial-section" aria-labelledby="video-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="video-h">Overview video</h2>
+        <p>Source residue, how the two PAG corrections work, and results on five inversion-free editors, in under two minutes. The video has no sound.</p>
+      </div>
+      <figure class="intro-player">
+        <div class="intro-frame">
+          <video id="intro-video" muted playsinline preload="none" poster="static/intro/poster.jpg" aria-label="Dual-PAG overview video"></video>
+          <button class="intro-play" id="intro-play" type="button" aria-label="Play the overview video (1 minute 51 seconds)">
+            <span class="intro-pill"><span id="intro-label">Play overview</span><span class="time" id="intro-time">1:51</span></span>
+          </button>
+          <div class="intro-progress" id="intro-progress" hidden><span></span></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="idea" class="editorial-section quiet" aria-labelledby="idea-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="idea-h">Abstract</h2>
+        <p class="abstract-text">Text-driven video editing aims to modify semantic content while preserving the motion and temporal coherence of a source video. However, inversion-free velocity-based editing methods often leave source residue during substantial object-level transformations. To address this issue, we propose Dual-PAG, a bidirectional Perturbed Attention Guidance framework that suppresses source-side structural traces while reinforcing target-specific geometry through spatially localized corrections. Experiments across five inversion-free editing methods demonstrate consistent improvements in object replacement accuracy, with an average FiVE-Acc gain of 13.66 pp. To assess source residue, we introduce Video Object Replacement Assessment (VORA), a VLM-based metric for evaluating object replacement quality. With Dual-PAG, the average VORA residue-free score improves from 11.72 to 14.84, with gains on all five methods, supporting reduced source residue alongside improved replacement accuracy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="editorial-section results" aria-labelledby="gallery-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gallery-h">Qualitative results</h2>
+        <p>FiVE-Bench object replacements on five inversion-free editors. The strip plays Dual-PAG outputs: rest the pointer near either side to glide through it, hover a clip to see its baseline (without Dual-PAG), and click a clip to open its comparison below.</p>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Dual-PAG outputs across the edits">
+      <div class="marquee-row"><div class="marquee-track"></div></div>
+      <div class="marquee-row"><div class="marquee-track"></div></div>
+    </div>
+    <div class="wrap">
+      <div class="results-bar">
+        <p class="legend"><span>Baseline</span><span class="legend-line" aria-hidden="true"></span><span class="dual">Dual-PAG</span><span class="legend-note">source video inset · click a clip to play or stop · move the pointer to slide the divider</span></p>
+      </div>
+      <div id="gallery-results" class="compare-wall"></div>
+      <div class="more-row"><button class="control" id="show-more" type="button" hidden></button></div>
+    </div>
+  </section>
+
+  <section id="method" class="editorial-section" aria-labelledby="method-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="method-h">How Dual-PAG works</h2>
+        <p>Dual-PAG measures how perturbing self-attention in selected layers changes the source and target predictions. It uses those differences to suppress source structure and reinforce target shape. Spatial masks focus the update on the editing region.</p>
+      </div>
+      <figure class="method-figure">
+        <div class="plate"><img src="static/pipeline.jpg" alt="Dual-PAG diagram showing attention perturbation, spatial localization, and source and target corrections." width="1414" height="757"></div>
+        <figcaption class="figcap">Dual-PAG as formulated in the paper.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bibtex" class="editorial-section" aria-labelledby="bib-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="bib-h">BibTeX</h2></div>
+      <div class="bib">
+        <div class="bib-actions"><button class="control" id="copy-bib" type="button">Copy BibTeX</button></div>
+<pre id="bib-text">@misc{dualpag,
+  title = {{Dual-PAG}: Bidirectional Perturbed-Attention Guidance for Residue-Free Video Editing},
+  author = {Anonymous},
+  note = {Anonymous submission}
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>For FlowAlign, the baseline and Dual-PAG runs also differ in their temporal-window and source-guidance settings.</p>
+    <p>For FlowAnchor, the baseline and Dual-PAG runs both use row/column strength 0.15.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  // Replace this one JSON array when the selected examples change.
+  const EX = [
+    {"id": "wanedit_nonrigid_0040", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "tennis player", "tgt_obj": "dinosaur", "frames": 69, "prompt": "A dinosaur in a white shirt and black shorts is actively engaged in a match on a clay court. The robot is seen running and lunging to hit the tennis ball with a racket, demonstrating agility and focus. The background features a blue advertisement banner and a chain-link fence, with greenery visible beyond the court. The camera remains stationary, capturing the dinosaur's dynamic movements and the trajectory of the ball.", "hero": true, "scene": "0040_tennis"},
+    {"id": "flowdirector_nonrigid_0069", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "silver SUV", "tgt_obj": "hovercraft", "frames": 77, "prompt": "A hovercraft is navigating a winding mountain road surrounded by lush green forests and towering mountains in the background. The camera remains stationary, capturing the hovercraft's smooth turn along the curve of the road.", "scene": "0069_car-turn"},
+    {"id": "wanedit_rigid_0078", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "cat", "tgt_obj": "dog", "frames": 81, "prompt": "A dog is pouncing playfully on a toy in a cozy living room, with a sofa and a window in the background. The camera remains fixed, focusing on the dog's playful behavior.", "scene": "0078_A_cat"},
+    {"id": "veflow_nonrigid_0071", "backbone": "VEFlow", "task": "nonrigid", "src_obj": "mallard duck", "tgt_obj": "boat", "frames": 77, "prompt": "A boad is gliding smoothly across the surface of a calm pond, creating gentle ripples in the water. The camera remains fixed, capturing the boad's serene movement.", "scene": "0071_mallard-water"},
+    {"id": "wanedit_nonrigid_0051", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "two dogs", "tgt_obj": "robotic dogs", "frames": 65, "prompt": "A robot in a yellow jacket is training two robotic dogs in an open field under a cloudy sky. One of the robotic dogs leaps into the air, responding to its command, while the other robotic dog watches attentively. The camera remains fixed, capturing the energetic movements of the robotic dogs and the serene environment.", "scene": "0051_dogs-jump"},
+    {"id": "flowdirector_nonrigid_0035", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "helicopter", "tgt_obj": "UFO", "frames": 49, "prompt": "A UFO is hovering above a helipad at an airport, with a ground crew member in a reflective vest walking towards it. The camera remains stationary, capturing the scene with the UFO's lights spinning rapidly.", "scene": "0035_helicopter"},
+    {"id": "wanedit_rigid_0031", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "soccer ball", "tgt_obj": "basketball", "frames": 45, "prompt": "A basketball is rolling quickly across a grassy area, passing between two tree trunks in a garden with a wire fence in the background. The camera remains fixed, capturing the ball's swift movement.", "scene": "0031_soccerball"},
+    {"id": "flowalign_rigid_0045", "backbone": "FlowAlign", "task": "rigid", "src_obj": "butterfly", "tgt_obj": "dragonfly", "frames": 77, "prompt": "A vibrant blue dragonfly flutters gracefully around a leafy plant in a sunlit garden. The camera remains fixed, capturing the delicate movements of the dragonfly against a backdrop of greenery and a rustic stone structure.", "scene": "0045_butterfly"},
+    {"id": "flowanchor_rigid_0021", "backbone": "FlowAnchor", "task": "rigid", "src_obj": "fighter jet", "tgt_obj": "helicopter", "frames": 33, "prompt": "A helicopter is landing on an aircraft carrier deck, with crew members in green and yellow vests observing the process. The camera remains stationary, capturing the helicopter's approach and landing.", "scene": "0021_landing"},
+    {"id": "flowdirector_nonrigid_0030", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "rally car", "tgt_obj": "hovercraft", "frames": 49, "prompt": "A hovercraft speeds down a dirt road, kicking up a cloud of dust as it approaches the camera. The camera remains stationary, capturing the hovercraft's rapid movement and the surrounding spectators on a sunny day.", "scene": "0030_rallye"},
+    {"id": "wanedit_nonrigid_0065", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "two dancers", "tgt_obj": "two robots", "frames": 81, "prompt": "Two robots in matching red skirts and black tops are performing a synchronized twist dance routine in a brightly lit dance studio with mirrored walls and a checkered backdrop. The camera remains stationary, capturing their energetic movements and coordination.", "scene": "0065_twist-dance"},
+    {"id": "flowdirector_nonrigid_0038", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "motorbike with two riders", "tgt_obj": "hovercraft", "frames": 41, "prompt": "A hovercraft with two riders is cruising along a scenic mountain road, surrounded by lush green forests and distant rocky peaks. The camera remains stationary, capturing the hovercraft's smooth passage past vibrant flower pots lining the roadside.", "scene": "0038_motorbike"},
+    {"id": "flowanchor_nonrigid_0016", "backbone": "FlowAnchor", "task": "nonrigid", "src_obj": "horse with a rider", "tgt_obj": "kangaroo", "frames": 49, "prompt": "A kangaroo with a rider is gracefully jumping over a series of obstacles in an outdoor equestrian arena. The camera remains fixed, capturing the kangaroo's powerful leap and the rider's skillful control.", "scene": "0016_horsejump-high"},
+    {"id": "wanedit_rigid_0007", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "musician", "tgt_obj": "robot", "frames": 53, "prompt": "A robot is playing the violin passionately in a cozy, rustic room with stone walls and warm lighting. Another musician is seated, playing the guitar. The camera remains stationary, capturing the intimate musical performance.", "scene": "0007_guitar-violin"},
+    {"id": "flowdirector_nonrigid_0076", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "rabbit", "tgt_obj": "drone", "frames": 81, "prompt": "A drone is buzzing quickly through a meadow, with wildflowers and tall grass swaying in the breeze. The camera remains fixed, focusing on the drone's rapid movements.", "scene": "0076_A_rabbit"},
+    {"id": "wanedit_rigid_0064", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "person", "tgt_obj": "Spider-Man", "frames": 33, "prompt": "A spiderman is rollerblading energetically in front of a vibrant graffiti wall, performing a jump and landing smoothly. The camera remains fixed, capturing the dynamic movement against the colorful urban backdrop.", "scene": "0064_rollerblade"},
+    {"id": "flowdirector_nonrigid_0019", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "tennis player", "tgt_obj": "robot", "frames": 73, "prompt": "A robot in a navy tank top and white shorts is actively engaged in a tennis match on a clay court. The robot is seen moving dynamically across the court, preparing to hit the ball with a tennis racket. The background features a blue banner and a chain-link fence, typical of a tennis court environment. The camera remains stationary, capturing the robot's swift movements and actions.", "scene": "0019_tennis-vest"},
+    {"id": "wanedit_nonrigid_0078", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "cat", "tgt_obj": "ferret", "frames": 81, "prompt": "A ferret is darting playfully around a toy in a cozy living room, with a sofa and a window in the background. The camera remains fixed, focusing on the ferret's playful behavior.", "scene": "0078_A_cat"},
+    {"id": "veflow_rigid_0095", "backbone": "VEFlow", "task": "rigid", "src_obj": "crow", "tgt_obj": "owl", "frames": 81, "prompt": "An owl is perched on a branch, cawing loudly in a dense forest. The camera zooms in slowly to focus on the bird.", "scene": "0095_A_crow"},
+    {"id": "flowdirector_rigid_0033", "backbone": "FlowDirector", "task": "rigid", "src_obj": "rider on a white horse", "tgt_obj": "white camel", "frames": 57, "prompt": "A rider on a white camel is gracefully jumping over a series of obstacles in an equestrian arena surrounded by greenery. The camera remains fixed, capturing the camel's powerful leap and the rider's skillful control.", "scene": "0033_horsejump-low"},
+    {"id": "wanedit_rigid_0090", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "deer", "tgt_obj": "moose", "frames": 81, "prompt": "A moose is bounding through a snowy forest, kicking up powdery snow with each leap. The camera follows the moose's movement with a smooth pan.", "hero": true, "scene": "0090_A_deer"},
+    {"id": "flowalign_nonrigid_0092", "backbone": "FlowAlign", "task": "nonrigid", "src_obj": "fox", "tgt_obj": "robot", "frames": 38, "prompt": "A robot is navigating cautiously through a snowy forest, leaving small tracks behind. The camera follows the robot's movement with a slow pan.", "hero": true, "scene": "0092_A_fox"},
+    {"id": "wanedit_rigid_0079", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "bus", "tgt_obj": "jeep", "frames": 81, "prompt": "A jeep is driving steadily through a rainy city street, with wet pavement and glowing streetlights. The camera slowly follows the jeep as it moves through the scene.", "scene": "0079_A_bus"},
+    {"id": "flowdirector_nonrigid_0015", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "silver car", "tgt_obj": "hovercraft", "frames": 37, "prompt": "A hovercraft is making a left turn at an urban intersection, surrounded by modern buildings and a pedestrian walking on the sidewalk. The camera remains stationary, capturing the hovercraft's smooth maneuver.", "scene": "0015_car-shadow"},
+    {"id": "wanedit_nonrigid_0066", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "two deer", "tgt_obj": "pandas", "frames": 77, "prompt": "Two pandas are engaging in a playful antler clash in a snowy forest clearing. The camera remains fixed, capturing the dynamic interaction between the panda amidst the snow-covered ground and surrounding trees.", "scene": "0066_deer"},
+    {"id": "flowdirector_nonrigid_0046", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "black swan", "tgt_obj": "boat", "frames": 49, "prompt": "A boat is gliding smoothly across a calm pond, surrounded by lush green foliage. The camera remains fixed, capturing the boat's serene movement.", "scene": "0046_blackswan"},
+    {"id": "flowanchor_rigid_0031", "backbone": "FlowAnchor", "task": "rigid", "src_obj": "soccer ball", "tgt_obj": "basketball", "frames": 45, "prompt": "A basketball is rolling quickly across a grassy area, passing between two tree trunks in a garden with a wire fence in the background. The camera remains fixed, capturing the ball's swift movement.", "scene": "0031_soccerball"},
+    {"id": "wanedit_nonrigid_0009", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "brown bear", "tgt_obj": "dinosaur", "frames": 81, "prompt": "A large dinosaur is walking slowly across a rocky terrain in a zoo enclosure, surrounded by stone walls and scattered greenery. The camera remains fixed, capturing the dinosaur's deliberate movements.", "hero": true, "scene": "0009_bear"},
+    {"id": "veflow_rigid_0058", "backbone": "VEFlow", "task": "rigid", "src_obj": "white fishing boat", "tgt_obj": "yacht", "frames": 73, "prompt": "A white yacht is cruising steadily across the calm blue waters near a rocky shoreline with sparse vegetation and a few white buildings in the background. The camera remains fixed, capturing the yacht's smooth movement and the gentle waves it creates.", "scene": "0058_boat"},
+    {"id": "flowdirector_rigid_0011", "backbone": "FlowDirector", "task": "rigid", "src_obj": "woman in a black dress", "tgt_obj": "man", "frames": 69, "prompt": "A man in a black suit is walking along a paved path in a lush green park, with trees and a wooden bench in the background. The camera remains fixed, capturing his steady movement.", "scene": "0011_lucia"},
+    {"id": "wanedit_rigid_0076", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "rabbit", "tgt_obj": "kangaroo", "frames": 81, "prompt": "A kangaroo is hopping quickly through a meadow, with wildflowers and tall grass swaying in the breeze. The camera remains fixed, focusing on the kangaroo's rapid movements.", "scene": "0076_A_rabbit"},
+    {"id": "flowdirector_nonrigid_0085", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "tram", "tgt_obj": "horse-drawn carriage", "frames": 81, "prompt": "A horse-drawn carriage is moving steadily through a city square, with fountains and statues in the background. The camera slowly follows the carriage as it passes by.", "scene": "0085_A_tram"},
+    {"id": "veflow_rigid_0072", "backbone": "VEFlow", "task": "rigid", "src_obj": "border collie", "tgt_obj": "rabbit", "frames": 25, "prompt": "A rabbit is skillfully weaving through a series of poles on a grassy agility course. The camera remains fixed, capturing the rabbit's swift and agile movements.", "scene": "0072_dog-agility"},
+    {"id": "wanedit_rigid_0033", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "rider on a white horse", "tgt_obj": "white camel", "frames": 57, "prompt": "A rider on a white camel is gracefully jumping over a series of obstacles in an equestrian arena surrounded by greenery. The camera remains fixed, capturing the camel's powerful leap and the rider's skillful control.", "scene": "0033_horsejump-low"},
+    {"id": "flowanchor_rigid_0080", "backbone": "FlowAnchor", "task": "rigid", "src_obj": "motorcycle", "tgt_obj": "bicycle", "frames": 81, "prompt": "A bicycle is speeding along a winding mountain road, with cliffs and trees lining the route. The camera quickly follows the bicycle as it zooms past.", "scene": "0080_A_motorcycle"},
+    {"id": "flowdirector_rigid_0087", "backbone": "FlowDirector", "task": "rigid", "src_obj": "seagull", "tgt_obj": "pelican", "frames": 81, "prompt": "A pelican is gliding effortlessly over the ocean waves under a bright blue sky. The camera tracks the bird's flight smoothly.", "scene": "0087_A_seagull"},
+    {"id": "wanedit_nonrigid_0034", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "brown and white cow", "tgt_obj": "dragon", "frames": 101, "prompt": "A dragon is walking along a dirt path in a grassy field. The camera remains stationary, capturing the dragon's steady movement.", "scene": "0034_cows"},
+    {"id": "flowdirector_rigid_0021", "backbone": "FlowDirector", "task": "rigid", "src_obj": "fighter jet", "tgt_obj": "helicopter", "frames": 33, "prompt": "A helicopter is landing on an aircraft carrier deck, with crew members in green and yellow vests observing the process. The camera remains stationary, capturing the helicopter's approach and landing.", "scene": "0021_landing"},
+    {"id": "veflow_rigid_0073", "backbone": "VEFlow", "task": "rigid", "src_obj": "BMX rider", "tgt_obj": "Spider-Man", "frames": 85, "prompt": "A spiderman is performing a series of aerial tricks on a large ramp in a skate park, surrounded by trees and spectators. The camera follows the spiderman's movements smoothly as he ascends the ramp, executes a backflip, and lands back on the ramp. The spiderman loses balance and falls onto the ramp, sitting down with the bike beside him.", "scene": "0073_bmx-rider"},
+    {"id": "wanedit_rigid_0017", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "young boy", "tgt_obj": "young girl", "frames": 65, "prompt": "A young girl wearing a red cap and a soccer jersey with the name 'SACA' and number '10' is skillfully juggling a soccer ball on a grassy field. The environment is open with trees and a goalpost in the background. The camera remains fixed, capturing the girl's dynamic movements as he controls the ball with precision.", "scene": "0017_kid-football"},
+    {"id": "flowdirector_rigid_0099", "backbone": "FlowDirector", "task": "rigid", "src_obj": "jogger", "tgt_obj": "Ultraman", "frames": 81, "prompt": "An ultraman is running along a path through a park, with colorful flowers blooming on either side. The camera follows the ultraman's movement with a steady pan.", "scene": "0099_A_jogger"},
+    {"id": "wanedit_rigid_0071", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "mallard duck", "tgt_obj": "white swan", "frames": 77, "prompt": "A white swan is gliding smoothly across the surface of a calm pond, creating gentle ripples in the water. The camera remains fixed, capturing the swan's serene movement.", "scene": "0071_mallard-water"},
+    {"id": "veflow_nonrigid_0090", "backbone": "VEFlow", "task": "nonrigid", "src_obj": "deer", "tgt_obj": "snowmobile", "frames": 81, "prompt": "A snowmobile is racing through a snowy forest, kicking up powdery snow with each turn. The camera follows the snowmobile's movement with a smooth pan.", "scene": "0090_A_deer"},
+    {"id": "flowdirector_nonrigid_0098", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "squirrel", "tgt_obj": "bear", "frames": 81, "prompt": "A bear is nibbling on a nut while perched on a tree branch in a quiet forest. The camera zooms in slowly to focus on the bear.", "scene": "0098_A_squirrel"},
+    {"id": "wanedit_nonrigid_0019", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "tennis player", "tgt_obj": "robot", "frames": 73, "prompt": "A robot in a navy tank top and white shorts is actively engaged in a tennis match on a clay court. The robot is seen moving dynamically across the court, preparing to hit the ball with a tennis racket. The background features a blue banner and a chain-link fence, typical of a tennis court environment. The camera remains stationary, capturing the robot's swift movements and actions.", "scene": "0019_tennis-vest"},
+    {"id": "flowdirector_nonrigid_0066", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "two deer", "tgt_obj": "pandas", "frames": 77, "prompt": "Two pandas are engaging in a playful antler clash in a snowy forest clearing. The camera remains fixed, capturing the dynamic interaction between the panda amidst the snow-covered ground and surrounding trees.", "scene": "0066_deer"},
+    {"id": "wanedit_nonrigid_0030", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "rally car", "tgt_obj": "hovercraft", "frames": 49, "prompt": "A hovercraft speeds down a dirt road, kicking up a cloud of dust as it approaches the camera. The camera remains stationary, capturing the hovercraft's rapid movement and the surrounding spectators on a sunny day.", "scene": "0030_rallye"},
+    {"id": "flowdirector_rigid_0076", "backbone": "FlowDirector", "task": "rigid", "src_obj": "rabbit", "tgt_obj": "kangaroo", "frames": 81, "prompt": "A kangaroo is hopping quickly through a meadow, with wildflowers and tall grass swaying in the breeze. The camera remains fixed, focusing on the kangaroo's rapid movements.", "scene": "0076_A_rabbit"},
+    {"id": "wanedit_nonrigid_0033", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "rider on a white horse", "tgt_obj": "lion", "frames": 57, "prompt": "A rider on a lion is gracefully jumping over a series of obstacles in an equestrian arena surrounded by greenery. The camera remains fixed, capturing the kangaroo's powerful leap and the rider's skillful control.", "scene": "0033_horsejump-low"},
+    {"id": "flowanchor_rigid_0038", "backbone": "FlowAnchor", "task": "rigid", "src_obj": "motorbike with two riders", "tgt_obj": "bicycle", "frames": 41, "prompt": "A bicycle with two riders is cruising along a scenic mountain road, surrounded by lush green forests and distant rocky peaks. The camera remains stationary, capturing the bicycle's smooth passage past vibrant flower pots lining the roadside.", "scene": "0038_motorbike"},
+    {"id": "wanedit_rigid_0094", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "swan", "tgt_obj": "duck", "frames": 81, "prompt": "A duck is swimming gracefully across a still pond surrounded by reeds. The camera remains fixed, capturing the duck's elegant movements.", "scene": "0094_A_swan"},
+    {"id": "flowdirector_nonrigid_0040", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "tennis player", "tgt_obj": "dinosaur", "frames": 69, "prompt": "A dinosaur in a white shirt and black shorts is actively engaged in a match on a clay court. The robot is seen running and lunging to hit the tennis ball with a racket, demonstrating agility and focus. The background features a blue advertisement banner and a chain-link fence, with greenery visible beyond the court. The camera remains stationary, capturing the dinosaur's dynamic movements and the trajectory of the ball.", "scene": "0040_tennis"},
+    {"id": "veflow_nonrigid_0064", "backbone": "VEFlow", "task": "nonrigid", "src_obj": "person", "tgt_obj": "Pikachu", "frames": 25, "prompt": "A Pikachu is rollerblading energetically in front of a vibrant graffiti wall, performing a jump and landing smoothly. The camera remains fixed, capturing the dynamic movement against the colorful urban backdrop.", "scene": "0064_rollerblade"},
+    {"id": "flowdirector_rigid_0016", "backbone": "FlowDirector", "task": "rigid", "src_obj": "horse with a rider", "tgt_obj": "camel", "frames": 49, "prompt": "A camel with a rider is gracefully jumping over a series of obstacles in an outdoor equestrian arena. The camera remains fixed, capturing the camel's powerful leap and the rider's skillful control.", "scene": "0016_horsejump-high"},
+    {"id": "wanedit_rigid_0009", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "large brown bear", "tgt_obj": "large panda", "frames": 81, "prompt": "A large panda is walking slowly across a rocky terrain in a zoo enclosure, surrounded by stone walls and scattered greenery. The camera remains fixed, capturing the panda's deliberate movements.", "scene": "0009_bear"},
+    {"id": "flowanchor_nonrigid_0048", "backbone": "FlowAnchor", "task": "nonrigid", "src_obj": "man with a backpack", "tgt_obj": "robot", "frames": 77, "prompt": "A robot with a backpack is hiking along a rocky mountain trail under a clear blue sky. The rugged terrain is surrounded by steep cliffs and scattered boulders. The camera remains stationary, capturing the robot's steady progress through the scenic landscape.", "hero": true, "scene": "0048_hike"},
+    {"id": "wanedit_rigid_0049", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "three speed skaters", "tgt_obj": "Spider-Men", "frames": 81, "prompt": "Three spidermen are racing intensely on an ice rink, each wearing distinctively colored suits. The spiderman in red leads, closely followed by spidermen in black and orange. The camera remains fixed, capturing the dynamic and synchronized movements of the spidermen as they glide swiftly across the ice.", "scene": "0049_speed-skating"},
+    {"id": "flowdirector_nonrigid_0089", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "dog", "tgt_obj": "seal", "frames": 81, "prompt": "A seal is clapping its flippers excitedly while lounging on a sandy beach with waves crashing in the background. The camera remains fixed, focusing on the seal's joyful expression.", "scene": "0089_A_dog"},
+    {"id": "wanedit_rigid_0092", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "fox", "tgt_obj": "coyote", "frames": 81, "prompt": "A coyote is trotting cautiously through a snowy forest, leaving small paw prints behind. The camera follows the coyote's movement with a slow pan.", "scene": "0092_A_fox"},
+    {"id": "flowdirector_nonrigid_0090", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "deer", "tgt_obj": "snowmobile", "frames": 81, "prompt": "A snowmobile is racing through a snowy forest, kicking up powdery snow with each turn. The camera follows the snowmobile's movement with a smooth pan.", "scene": "0090_A_deer"},
+    {"id": "wanedit_rigid_0051", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "two dogs", "tgt_obj": "two rabbits", "frames": 65, "prompt": "A woman in a yellow jacket is training two rabbits in an open field under a cloudy sky. One of the rabbits leaps into the air, responding to her command, while the other rabbit watches attentively. The camera remains fixed, capturing the energetic movements of the rabbits and the serene environment.", "hero": true, "scene": "0051_dogs-jump"},
+    {"id": "flowanchor_rigid_0011", "backbone": "FlowAnchor", "task": "rigid", "src_obj": "woman in a black dress", "tgt_obj": "man", "frames": 69, "prompt": "A man in a black suit is walking along a paved path in a lush green park, with trees and a wooden bench in the background. The camera remains fixed, capturing his steady movement.", "hero": true, "scene": "0011_lucia"},
+    {"id": "wanedit_nonrigid_0038", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "motorbike with two riders", "tgt_obj": "hovercraft", "frames": 41, "prompt": "A hovercraft with two riders is cruising along a scenic mountain road, surrounded by lush green forests and distant rocky peaks. The camera remains stationary, capturing the hovercraft's smooth passage past vibrant flower pots lining the roadside.", "scene": "0038_motorbike"},
+    {"id": "flowdirector_rigid_0035", "backbone": "FlowDirector", "task": "rigid", "src_obj": "helicopter", "tgt_obj": "drone", "frames": 49, "prompt": "A drone is hovering above a helipad at an airport, with a ground crew member in a reflective vest walking towards it. The camera remains stationary, capturing the scene with the drone's rotors spinning rapidly.", "hero": true, "scene": "0035_helicopter"},
+    {"id": "wanedit_nonrigid_0007", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "musician", "tgt_obj": "tiger", "frames": 53, "prompt": "A tiger is playing the violin passionately in a cozy, rustic room with stone walls and warm lighting. Another robot is seated, playing the guitar. The camera remains stationary, capturing the intimate musical performance.", "scene": "0007_guitar-violin"},
+    {"id": "flowdirector_nonrigid_0061", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "person dressed in a Santa Claus outfit", "tgt_obj": "robot", "frames": 57, "prompt": "A robot dressed in a Santa Claus outfit is riding a hovercraft through a suburban area with trees and a shopping center in the background. The camera remains stationary, capturing the hovercraft as it moves smoothly along the road.", "scene": "0061_mbike-santa"},
+    {"id": "wanedit_rigid_0096", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "car", "tgt_obj": "jeep", "frames": 81, "prompt": "A jeep is driving along a winding coastal road with waves crashing against the cliffs below. The camera tracks the jeep's movement with a fast pan.", "scene": "0096_A_car"},
+    {"id": "flowdirector_rigid_0029", "backbone": "FlowDirector", "task": "rigid", "src_obj": "horse with a rider", "tgt_obj": "camel", "frames": 57, "prompt": "A camel with a rider is gracefully jumping over a series of obstacles in an equestrian arena. The camera remains stationary, capturing the camel's dynamic movements and the rider's skillful handling.", "hero": true, "scene": "0029_horsejump-stick"},
+    {"id": "wanedit_nonrigid_0024", "backbone": "Wan-Edit", "task": "nonrigid", "src_obj": "person on rollerblades", "tgt_obj": "dragon", "frames": 73, "prompt": "A dragon on rollerblades is skillfully maneuvering a hockey stick to control a small ball on an outdoor court. The environment is an open area with a green fence and graffiti in the background. The camera remains stationary, capturing the dynamic movements of the robot as it glides across the court.", "scene": "0024_hockey"},
+    {"id": "flowdirector_nonrigid_0009", "backbone": "FlowDirector", "task": "nonrigid", "src_obj": "large brown bear", "tgt_obj": "large dinosaur", "frames": 81, "prompt": "A large dinosaur is walking slowly across a rocky terrain in a zoo enclosure, surrounded by stone walls and scattered greenery. The camera remains fixed, capturing the dinosaur's deliberate movements.", "scene": "0009_bear"},
+    {"id": "veflow_nonrigid_0069", "backbone": "VEFlow", "task": "nonrigid", "src_obj": "silver SUV", "tgt_obj": "hovercraft", "frames": 77, "prompt": "A hovercraft is navigating a winding mountain road surrounded by lush green forests and towering mountains in the background. The camera remains stationary, capturing the hovercraft's smooth turn along the curve of the road.", "scene": "0069_car-turn"},
+    {"id": "wanedit_rigid_0021", "backbone": "Wan-Edit", "task": "rigid", "src_obj": "fighter jet", "tgt_obj": "helicopter", "frames": 33, "prompt": "A helicopter is landing on an aircraft carrier deck, with crew members in green and yellow vests observing the process. The camera remains stationary, capturing the helicopter's approach and landing.", "scene": "0021_landing"},
+    {"id": "flowdirector_rigid_0090", "backbone": "FlowDirector", "task": "rigid", "src_obj": "deer", "tgt_obj": "moose", "frames": 81, "prompt": "A moose is bounding through a snowy forest, kicking up powdery snow with each leap. The camera follows the moose's movement with a smooth pan.", "scene": "0090_A_deer"}
+  ];
+  // The comparison at the top cycles through the featured cases; the results section lists every case.
+  // Main scene (11-27, user): Wan-Edit FiVE non-rigid 0060, both runs n_avg 5 with the temporal window on, 41 frames, seed 30;
+  // they differ only in PAG (and its mask). First 2 frames cut from all three panels (39 frames, 832x480 each).
+  const HERO = [{
+    id: "hero_0060_navg5", media: "static/hero/hero_0060_navg5.mp4", poster: "static/hero/hero_0060_navg5.jpg",
+    backbone: "Wan-Edit", task: "nonrigid", src_obj: "motocross rider", tgt_obj: "kangaroo",
+    prompt: "A kangaroo is skillfully navigating a dirt track, launching into the air over a series of bumps. The track is surrounded by lush green trees, and the kangaroo kicks up dust as it speeds along. The camera remains stationary, capturing the dynamic motion of the kangaroo as it maneuvers through the course."
+  }];
+  const HW = 832, HH = 480;
+  const editors = {WanEdit: "Wan-Edit", "Wan-Edit": "Wan-Edit", FlowAlign: "FlowAlign", FlowDirector: "FlowDirector", FlowAnchor: "FlowAnchor", VEFlow: "VEFlow"};
+  const editorOrder = ["Wan-Edit", "FlowAlign", "FlowDirector", "FlowAnchor", "VEFlow"];
+  const $ = (id) => document.getElementById(id);
+  const mediaPath = (id) => "static/videos/" + id + ".mp4";
+  const posterPath = (id) => "static/posters/" + id + ".jpg";
+  // Strip clips use small two-panel files (Baseline | Dual-PAG, 360x208 each) so that many can load and play at once.
+  const tilePath = (id) => "static/tiles/" + id + ".mp4";
+  const caseName = (example) => example.src_obj + " → " + example.tgt_obj;
+  const editorName = (example) => editors[example.backbone] || example.backbone;
+  function caseLabel(example, withModel) {
+    const edit = element("span", "edit-name");
+    edit.append(document.createTextNode(example.src_obj), element("span", "arrow", "→"), document.createTextNode(example.tgt_obj));
+    return withModel ? [element("span", "model-tag", editorName(example)), edit] : [edit];
+  }
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canObserve = typeof IntersectionObserver === "function";
+  const intersection = new WeakMap();
+  const canUseVideoFrames = (video) => typeof video.requestVideoFrameCallback === "function" && typeof video.cancelVideoFrameCallback === "function";
+
+  function element(tag, css, value) {
+    const node = document.createElement(tag);
+    if (css) node.className = css;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function button(css, label, symbol) {
+    const node = element("button", css, symbol);
+    node.type = "button";
+    node.setAttribute("aria-label", label);
+    return node;
+  }
+
+  function visible(node) {
+    if (document.hidden || node.closest("[hidden]") || intersection.get(node) === false) return false;
+    const box = node.getBoundingClientRect();
+    const height = Math.max(0, Math.min(window.innerHeight, box.bottom) - Math.max(0, box.top));
+    return box.height > 0 && height / box.height >= .35;
+  }
+
+  // Videos stay visible on screen (no hidden decoders), so browsers treat them as visible muted autoplay.
+  // A play() the browser refuses is retried on the viewer's first interaction with the page.
+  const refused = new Set();
+  function requestPlayback(video) {
+    if (!video.paused) return;
+    video.muted = true;
+    const result = video.play();
+    if (result) result.then(() => refused.delete(video), () => refused.add(video));
+  }
+  const retryRefused = () => refused.forEach((video) => { if (video.isConnected) requestPlayback(video); else refused.delete(video); });
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach((type) => window.addEventListener(type, retryRefused, {passive: true}));
+
+  // Video files are fetched whole and played from blob: URLs, so playback does not depend on byte-range requests to the
+  // file host. A failed fetch falls back to the plain file path. Idle entries beyond 40 are dropped.
+  const mediaCache = new Map();
+  function acquireMedia(id) {
+    let entry = mediaCache.get(id);
+    if (!entry) {
+      entry = {url: null, users: 0, last: 0};
+      entry.promise = fetch(id)
+        .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
+        .then((blob) => { entry.url = URL.createObjectURL(blob.type ? blob : new Blob([blob], {type: "video/mp4"})); })
+        .catch(() => { entry.url = id; })
+        .then(() => entry.url);
+      mediaCache.set(id, entry);
+    }
+    entry.users++;
+    entry.last = performance.now();
+    return entry.promise;
+  }
+  function releaseMedia(id) {
+    const entry = mediaCache.get(id);
+    if (!entry) return;
+    entry.users = Math.max(0, entry.users - 1);
+    entry.last = performance.now();
+    if (mediaCache.size <= 40) return;
+    [...mediaCache.entries()].filter(([, e]) => !e.users && e.url).sort((a, b) => a[1].last - b[1].last).forEach(([key, e]) => {
+      if (mediaCache.size <= 40) return;
+      if (e.url.startsWith("blob:")) URL.revokeObjectURL(e.url);
+      mediaCache.delete(key);
+    });
+  }
+  function loadInto(video, id, done) {
+    video.dataset.media = id;
+    acquireMedia(id).then((url) => {
+      if (video.dataset.media !== id) { releaseMedia(id); return; }
+      video.dataset.loaded = id;
+      video.src = url;
+      if (done) done(url);
+    });
+  }
+  function unloadFrom(video) {
+    const loaded = video.dataset.loaded;
+    delete video.dataset.media;
+    delete video.dataset.loaded;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    if (loaded) releaseMedia(loaded);
+  }
+
+  const heroMedia = $("hero-media");
+  document.querySelector(".baseline-frame").append(heroMedia);
+  const film = $("hero-film");
+  const stage = $("stage");
+  const knob = $("knob");
+  const frames = [...film.querySelectorAll(".image-frame")].map((pane) => ({
+    pane,
+    slot: Number(pane.dataset.slot),
+    context: pane.querySelector("canvas").getContext("2d")
+  }));
+  const reel = $("reel");
+  const promptBox = $("hero-prompt-box");
+  const promptText = $("hero-prompt");
+  const promptToggle = $("prompt-toggle");
+  const heroPrevious = $("previous");
+  const heroNext = $("next");
+  let active = 0;
+  let sourceURL = "";
+  let frameRequest = null;
+  let frameGeneration = 0;
+  let split = 50;
+  let activePointer = null;
+
+  // The main comparison always plays while it is on screen (paused only when scrolled away or the tab is hidden).
+  const heroAllowed = () => visible(film);
+  const frameReady = () => heroMedia.readyState >= 2 && heroMedia.currentSrc === sourceURL;
+
+  function stopFrames() {
+    frameGeneration++;
+    if (!frameRequest) return;
+    if (frameRequest.video) heroMedia.cancelVideoFrameCallback(frameRequest.id);
+    else cancelAnimationFrame(frameRequest.id);
+    frameRequest = null;
+  }
+
+  function drawFrame() {
+    if (!frameReady()) return;
+    frames.forEach(({pane, slot, context}) => {
+      if (!context) return;
+      context.drawImage(heroMedia, slot * HW, 0, HW, HH, 0, 0, HW, HH);
+      pane.classList.add("has-frame");
+    });
+  }
+
+  function queueFrame() {
+    if (frameRequest || heroMedia.paused || !frameReady() || !heroAllowed()) return;
+    const generation = frameGeneration;
+    const next = () => {
+      if (generation !== frameGeneration) return;
+      frameRequest = null;
+      if (heroMedia.paused || !heroAllowed()) return;
+      drawFrame();
+      queueFrame();
+    };
+    const video = canUseVideoFrames(heroMedia);
+    frameRequest = {video, id: video ? heroMedia.requestVideoFrameCallback(next) : requestAnimationFrame(next)};
+  }
+
+  function syncHero() {
+    if (!sourceURL || !heroAllowed()) {
+      heroMedia.pause();
+      stopFrames();
+      return;
+    }
+    requestPlayback(heroMedia);
+    queueFrame();
+  }
+
+  function selectExample(index) {
+    if (!HERO.length) return;
+    stopFrames();
+    heroMedia.pause();
+    active = (index + HERO.length) % HERO.length;
+    const example = HERO[active];
+    const media = example.media || mediaPath(example.id);
+    const poster = example.poster || posterPath(example.id);
+    sourceURL = "";
+    $("hero-error").hidden = true;
+    const label = editorName(example) + " · " + caseName(example);
+    $("hero-name").replaceChildren(...caseLabel(example, true));
+    promptText.textContent = example.prompt || "";
+    promptBox.hidden = !example.prompt;
+    promptBox.classList.remove("open");
+    promptToggle.setAttribute("aria-expanded", "false");
+    promptToggle.textContent = "Show full prompt";
+    requestAnimationFrame(fitPrompt);
+    film.setAttribute("aria-label", label);
+    frames.forEach(({pane, context}) => {
+      pane.classList.remove("has-frame");
+      pane.style.backgroundImage = `url("${poster}")`;
+      if (context) context.clearRect(0, 0, HW, HH);
+    });
+    thumbnails.forEach((thumb, i) => thumb.setAttribute("aria-pressed", String(i === active)));
+    const selected = thumbnails[active].getBoundingClientRect();
+    const strip = reel.getBoundingClientRect();
+    reel.scrollLeft += Math.min(0, selected.left - strip.left - 5) + Math.max(0, selected.right - strip.right + 5);
+    if (heroMedia.dataset.media) unloadFrom(heroMedia);
+    heroMedia.poster = poster;
+    loadInto(heroMedia, media, (url) => {
+      sourceURL = new URL(url, document.baseURI).href;
+      syncHero();
+    });
+    syncHero();
+  }
+
+  heroMedia.addEventListener("playing", () => {
+    if (!heroAllowed()) { syncHero(); return; }
+    drawFrame();
+    queueFrame();
+  });
+  heroMedia.addEventListener("pause", () => {
+    if (!heroMedia.paused) return;
+    stopFrames();
+  });
+  heroMedia.addEventListener("ended", stopFrames);
+  heroMedia.addEventListener("loadeddata", queueFrame);
+  heroMedia.addEventListener("error", () => { $("hero-error").hidden = false; });
+  function fitPrompt() {
+    if (promptBox.classList.contains("open")) return;
+    promptToggle.hidden = promptText.scrollHeight <= promptText.clientHeight + 4;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPrompt);
+  promptToggle.addEventListener("click", () => {
+    const open = promptBox.classList.toggle("open");
+    promptToggle.setAttribute("aria-expanded", String(open));
+    promptToggle.textContent = open ? "Show less" : "Show full prompt";
+    if (!open) fitPrompt();
+  });
+  window.addEventListener("resize", fitPrompt);
+  heroPrevious.addEventListener("click", () => selectExample(active - 1));
+  heroNext.addEventListener("click", () => selectExample(active + 1));
+
+  // Main divider: with a mouse it follows the pointer over the frame (as in the result cards); on touch it is dragged;
+  // the knob takes arrow keys. Left alone, it sweeps slowly from side to side so both results come into view.
+  function setSplit(value) {
+    split = Math.min(100, Math.max(0, value));
+    const rounded = Math.round(split);
+    stage.style.setProperty("--split", split + "%");
+    knob.setAttribute("aria-valuenow", String(rounded));
+    knob.setAttribute("aria-valuetext", rounded + "% Baseline, " + (100 - rounded) + "% Dual-PAG");
+  }
+  const pointerSplit = (event) => {
+    const box = stage.getBoundingClientRect();
+    return 100 * (event.clientX - box.left) / box.width;
+  };
+  const sweep = {held: false, resume: null, last: 0, t: 0};
+  function sweepStep(now) {
+    const dt = Math.min(.05, (now - (sweep.last || now)) / 1000);
+    sweep.last = now;
+    if (!sweep.held) {
+      sweep.t += dt;
+      const goal = 50 + 34 * Math.sin(sweep.t * 2 * Math.PI / 7);
+      setSplit(split + (goal - split) * Math.min(1, dt * 3));
+    }
+    requestAnimationFrame(sweepStep);
+  }
+  function hold(ms) {
+    sweep.held = true;
+    clearTimeout(sweep.resume);
+    if (ms !== undefined) sweep.resume = setTimeout(() => { sweep.held = false; }, ms);
+  }
+  stage.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse" || event.pointerId === activePointer) {
+      hold();
+      setSplit(pointerSplit(event));
+    }
+  });
+  stage.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") hold(600); });
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" || activePointer !== null || !event.isPrimary) return;
+    activePointer = event.pointerId;
+    try { stage.setPointerCapture(event.pointerId); }
+    catch (error) { if (error.name !== "NotFoundError") throw error; }
+    hold();
+    setSplit(pointerSplit(event));
+  });
+  function endDrag(event) {
+    if (event.pointerId !== activePointer) return;
+    activePointer = null;
+    hold(2500);
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("lostpointercapture", endDrag);
+  knob.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 10 : 4;
+    switch (event.key) {
+      case "ArrowLeft":
+      case "ArrowDown": setSplit(split - step); break;
+      case "ArrowRight":
+      case "ArrowUp": setSplit(split + step); break;
+      case "Home": setSplit(0); break;
+      case "End": setSplit(100); break;
+      default: return;
+    }
+    hold();
+    event.preventDefault();
+  });
+  knob.addEventListener("blur", () => hold(1500));
+  requestAnimationFrame(sweepStep);
+
+  const thumbnails = HERO.map((example, index) => {
+    const thumb = button("thumbnail", editorName(example) + " · " + caseName(example), "");
+    thumb.style.backgroundImage = `url("${example.poster || posterPath(example.id)}")`;
+    thumb.addEventListener("click", () => selectExample(index));
+    reel.append(thumb);
+    return thumb;
+  });
+
+  // ---- Results: drifting film strip of Dual-PAG outputs + tabbed wall of wipe comparisons ----
+  const gallery = $("gallery-results");
+  // Comparison cards do not autoplay: a click plays a card, a second click stops it (11-27, as the user had it before).
+  const autoplayOK = () => false;
+  const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const byEditor = new Map();
+  EX.forEach((example) => {
+    const name = editorName(example);
+    if (!byEditor.has(name)) byEditor.set(name, []);
+    byEditor.get(name).push(example);
+  });
+  const editorNames = [...editorOrder.filter((name) => byEditor.has(name)), ...[...byEditor.keys()].filter((name) => !editorOrder.includes(name))];
+
+  // Each visible card owns one hidden video; its canvas shows Baseline | Dual-PAG split by a moving divider, with the source inset.
+  const PW = 720, PH = 416;
+  const cards = new Map();
+  const live = new Set();
+  let loop = null;
+
+  const observer = canObserve ? new IntersectionObserver((entries) => {
+    entries.forEach(({target, intersectionRatio}) => {
+      intersection.set(target, intersectionRatio >= .35);
+      if (target === film) { syncHero(); return; }
+      const state = cards.get(target);
+      if (!state) return;
+      if (intersectionRatio > 0 && (autoplayOK() || state.intent)) startCard(state);
+      else releaseCard(state);
+    });
+  }, {threshold: [0, .35]}) : null;
+
+  function draw(state, now) {
+    const {ctx, video, poster} = state;
+    const fromVideo = video && video.readyState >= 2 && video.videoWidth;
+    const src = fromVideo ? video : (poster.complete && poster.naturalWidth ? poster : null);
+    if (!src) return;
+    const sw = (fromVideo ? video.videoWidth : poster.naturalWidth) / 3;
+    const sh = fromVideo ? video.videoHeight : poster.naturalHeight;
+    let f = state.hover;
+    if (f === null) f = .5;
+    const x = Math.round(f * PW);
+    // With a playing video the Baseline side is the video element itself, seen through the cleared canvas.
+    if (fromVideo) ctx.clearRect(0, 0, PW, PH);
+    else ctx.drawImage(src, sw, 0, sw, sh, 0, 0, PW, PH);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, 0, PW - x, PH);
+    ctx.clip();
+    ctx.drawImage(src, 2 * sw, 0, sw, sh, 0, 0, PW, PH);
+    ctx.restore();
+    ctx.fillStyle = "rgba(255, 255, 255, .95)";
+    ctx.fillRect(x - 1.5, 0, 3, PH);
+    ctx.beginPath();
+    ctx.arc(x, PH / 2, 13, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = state.accent;
+    ctx.stroke();
+    const iw = PW * .3, ih = PH * .3, ix = 14, iy = PH - ih - 14;
+    ctx.drawImage(src, 0, 0, sw, sh, ix, iy, iw, ih);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(255, 255, 255, .92)";
+    ctx.strokeRect(ix, iy, iw, ih);
+  }
+
+  function tick(now) {
+    loop = null;
+    if (document.hidden) return;
+    live.forEach((state) => draw(state, now));
+    if (live.size) loop = requestAnimationFrame(tick);
+  }
+  function wake() { if (!loop && live.size) loop = requestAnimationFrame(tick); }
+
+  function startCard(state) {
+    if (!state.video) {
+      const video = element("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.tabIndex = -1;
+      video.setAttribute("aria-hidden", "true");
+      video.poster = posterPath(state.example.id);
+      state.media.prepend(video);
+      state.video = video;
+      loadInto(video, mediaPath(state.example.id), () => { if (state.video === video && live.has(state)) requestPlayback(video); });
+    }
+    if (state.video.dataset.loaded) requestPlayback(state.video);
+    live.add(state);
+    wake();
+  }
+  function releaseCard(state) {
+    live.delete(state);
+    if (state.video) {
+      unloadFrom(state.video);
+      state.video.remove();
+      state.video = null;
+      draw(state, performance.now());
+    }
+  }
+
+  function makeCard(example, order) {
+    const card = element("figure", "ccard");
+    card.id = "card-" + example.id;
+    card.style.animationDelay = Math.min(order, 11) * 45 + "ms";
+    const media = element("div", "ccard-media");
+    const canvas = element("canvas");
+    canvas.width = PW;
+    canvas.height = PH;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", editorName(example) + ", " + caseName(example) + ": baseline and Dual-PAG on either side of a moving divider, source video inset");
+    media.append(canvas);
+    const caption = element("figcaption");
+    const edit = caseLabel(example, false)[0];
+    edit.className = "edit";
+    const who = element("span", "who");
+    who.append(element("span", "model-tag", editorName(example)), edit);
+    caption.append(who, element("span", "task", example.task === "rigid" ? "Rigid" : "Non-rigid"));
+    card.append(media, caption);
+    const poster = new Image();
+    const state = {example, card, media, canvas, ctx: canvas.getContext("2d"), poster, video: null, hover: null, intent: false,
+      phase: order * .85, accent: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#087361"};
+    poster.decoding = "async";
+    poster.addEventListener("load", () => draw(state, performance.now()));
+    poster.src = posterPath(example.id);
+    const hold = (event) => {
+      const box = canvas.getBoundingClientRect();
+      state.hover = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      if (!live.has(state)) draw(state, performance.now());
+    };
+    canvas.addEventListener("pointermove", hold);
+    canvas.addEventListener("pointerdown", hold);
+    canvas.addEventListener("pointerleave", () => {
+      state.hover = null;
+      if (!live.has(state)) draw(state, performance.now());
+    });
+    canvas.addEventListener("click", () => {
+      if (autoplayOK()) return;
+      state.intent = !state.intent;
+      if (state.intent) startCard(state); else releaseCard(state);
+    });
+    cards.set(canvas, state);
+    if (observer) observer.observe(canvas);
+    return card;
+  }
+
+  // Results wall (12-18, user): one wall, every card tagged with its editor. EX is already in display order: it was mixed
+  // offline so that the same source scene never comes back within 12 cards, neighbouring cards are from different editors,
+  // and the first 12 cards show all five editors.
+  const more = $("show-more");
+  const FIRST = 12, STEP = 12;
+  let shown = 0;
+  const wallOrder = [...EX];
+
+  function showMore(count) {
+    const next = wallOrder.slice(shown, shown + count);
+    next.forEach((example, i) => gallery.append(makeCard(example, i)));
+    shown += next.length;
+    more.hidden = shown >= wallOrder.length;
+    more.textContent = "Show more";
+  }
+  more.addEventListener("click", () => showMore(STEP));
+
+  function openCard(example) {
+    const index = wallOrder.indexOf(example);
+    if (index >= shown) showMore(Math.ceil((index + 1 - shown) / 3) * 3);
+    const card = document.getElementById("card-" + example.id);
+    if (!card) return;
+    card.scrollIntoView({behavior: motion.matches ? "auto" : "smooth", block: "center"});
+    card.classList.remove("flash");
+    void card.offsetWidth;
+    card.classList.add("flash");
+  }
+
+  // Film strip: the same mixed order, dealt alternately to the two rows (no scene repeats near itself, also across the loop seam);
+  // each row is doubled for a seamless loop.
+  const mixed = [...EX];
+  const tileStates = new Map();
+  const tracks = [...document.querySelectorAll(".marquee-track")];
+  tracks.forEach((track, row) => {
+    const items = mixed.filter((_, i) => i % tracks.length === row);
+    const tile = (example, copy) => {
+      const node = button("tile", "Open the " + editorName(example) + " comparison: " + caseName(example), "");
+      if (copy) {
+        node.tabIndex = -1;
+        node.setAttribute("aria-hidden", "true");
+      }
+      const frame = element("span", "tile-img");
+      const image = element("img");
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.alt = "";
+      image.draggable = false;
+      image.src = posterPath(example.id);
+      frame.append(image);
+      tileStates.set(frame, {frame, example, video: null, timer: null, inView: false});
+      const caption = element("span", "tile-cap");
+      const name = element("span", "name");
+      name.append(element("b", "", editorName(example)), document.createTextNode(caseName(example)));
+      const stateTag = element("span", "tile-state");
+      stateTag.append(element("span", "d", "Dual-PAG"), element("span", "b", "Baseline"));
+      caption.append(name, stateTag);
+      node.append(frame, caption);
+      node.addEventListener("click", (event) => {
+        if (strip.suppressClick) { event.preventDefault(); return; }
+        openCard(example);
+      });
+      return node;
+    };
+    track.append(...items.map((example) => tile(example, false)), ...items.map((example) => tile(example, true)));
+  });
+
+  // Strip motion: both rows move together as one strip. It drifts slowly to the left; with the pointer resting in the outer 22%
+  // of the strip it glides fast toward that side (left side -> the view pans left, so the tiles move right; right side -> tiles move left);
+  // in the middle it stops so a clip can be inspected; on touch the strip can be dragged. Each track is doubled, so it wraps on its own half.
+  const marquee = document.querySelector(".marquee");
+  const strip = {suppressClick: false, frame: null, last: 0, visible: true, pos: 0, v: 0, target: null, drag: null};
+  const DRIFT = 26, GLIDE = 900, ZONE = .22;
+  const edgeLeft = element("span", "edge left");
+  const edgeRight = element("span", "edge right");
+  edgeLeft.setAttribute("aria-hidden", "true");
+  edgeRight.setAttribute("aria-hidden", "true");
+  marquee.append(edgeLeft, edgeRight);
+  const stripTracks = [...marquee.querySelectorAll(".marquee-track")];
+  function stripStep(now) {
+    strip.frame = null;
+    const dt = Math.min(.05, (now - (strip.last || now)) / 1000);
+    strip.last = now;
+    if (!strip.drag) {
+      const goal = strip.target === null ? -DRIFT : strip.target;
+      strip.v += (goal - strip.v) * Math.min(1, dt * 5);
+      strip.pos += strip.v * dt;
+    }
+    stripTracks.forEach((track) => {
+      const half = track.scrollWidth / 2;
+      if (!half) return;
+      const x = ((strip.pos % half) - half) % half;
+      track.style.transform = `translate3d(${x}px, 0, 0)`;
+    });
+    if (strip.visible && !document.hidden) strip.frame = requestAnimationFrame(stripStep);
+  }
+  function stripWake() {
+    if (strip.frame || !strip.visible || document.hidden) return;
+    strip.last = 0;
+    strip.frame = requestAnimationFrame(stripStep);
+  }
+  marquee.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const box = marquee.getBoundingClientRect();
+    const f = (event.clientX - box.left) / box.width;
+    const leftPull = Math.max(0, (ZONE - f) / ZONE);
+    const rightPull = Math.max(0, (f - (1 - ZONE)) / ZONE);
+    strip.target = GLIDE * (leftPull * leftPull - rightPull * rightPull);
+    edgeLeft.classList.toggle("on", leftPull > 0);
+    edgeRight.classList.toggle("on", rightPull > 0);
+    stripWake();
+  });
+  marquee.addEventListener("pointerleave", () => {
+    strip.target = null;
+    edgeLeft.classList.remove("on");
+    edgeRight.classList.remove("on");
+  });
+  marquee.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    strip.drag = {id: event.pointerId, x: event.clientX, moved: 0};
+    strip.v = 0;
+  });
+  marquee.addEventListener("pointermove", (event) => {
+    if (!strip.drag || event.pointerId !== strip.drag.id) return;
+    const dx = event.clientX - strip.drag.x;
+    strip.drag.x = event.clientX;
+    strip.drag.moved += Math.abs(dx);
+    strip.pos += dx;
+    if (strip.drag.moved > 6) marquee.classList.add("dragging");
+  });
+  const endStripDrag = (event) => {
+    if (!strip.drag || event.pointerId !== strip.drag.id) return;
+    strip.suppressClick = strip.drag.moved > 6;
+    strip.drag = null;
+    marquee.classList.remove("dragging");
+    setTimeout(() => { strip.suppressClick = false; }, 0);
+  };
+  marquee.addEventListener("pointerup", endStripDrag);
+  marquee.addEventListener("pointercancel", endStripDrag);
+  if (canObserve) {
+    new IntersectionObserver(([entry]) => {
+      strip.visible = entry.isIntersecting;
+      stripWake();
+      syncTiles();
+    }).observe(marquee);
+  }
+  document.addEventListener("visibilitychange", stripWake);
+  stripWake();
+
+  // Strip clips play while they are inside the strip; a clip that leaves it is paused and, after a short delay, unloaded.
+  function playTile(state) {
+    clearTimeout(state.timer);
+    if (!state.video) {
+      const video = element("video", "tile-video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.tabIndex = -1;
+      video.setAttribute("aria-hidden", "true");
+      state.frame.append(video);
+      state.video = video;
+      loadInto(video, tilePath(state.example.id), () => { if (state.video === video && state.inView && tilePlayable()) requestPlayback(video); });
+    }
+    if (state.video.dataset.loaded) requestPlayback(state.video);
+  }
+  function parkTile(state) {
+    if (!state.video) return;
+    state.video.pause();
+    clearTimeout(state.timer);
+    state.timer = setTimeout(() => {
+      if (state.inView || !state.video) return;
+      unloadFrom(state.video);
+      state.video.remove();
+      state.video = null;
+    }, 2500);
+  }
+  const tilePlayable = () => !document.hidden && strip.visible;
+  if (canObserve) {
+    const tileObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({target, isIntersecting}) => {
+        const state = tileStates.get(target);
+        if (!state) return;
+        state.inView = isIntersecting;
+        if (isIntersecting && tilePlayable()) playTile(state); else parkTile(state);
+      });
+    }, {root: marquee, rootMargin: "0px 160px"});
+    tileStates.forEach((state) => tileObserver.observe(state.frame));
+  }
+  const syncTiles = () => tileStates.forEach((state) => {
+    if (state.inView && tilePlayable()) playTile(state); else parkTile(state);
+  });
+  document.addEventListener("visibilitychange", syncTiles);
+  motion.addEventListener("change", syncTiles);
+
+  // Diagnostics for the viewer's own browser: open the page link with #debug to see what each video is doing.
+  if (location.hash === "#debug") {
+    const panel = element("pre", "debug-panel");
+    document.body.append(panel);
+    const errors = [];
+    document.addEventListener("error", (event) => {
+      if (event.target instanceof HTMLVideoElement) errors.push((event.target.dataset.media || event.target.currentSrc || "").slice(-40) + " code " + (event.target.error && event.target.error.code));
+    }, true);
+    const line = (name, list) => {
+      const playing = list.filter((v) => !v.paused && v.readyState >= 2).length;
+      const ready = list.filter((v) => v.readyState >= 2).length;
+      const waiting = list.filter((v) => v.dataset.media && !v.dataset.loaded).length;
+      return `${name}: ${list.length} el · ${waiting} fetching · ${ready} ready · ${playing} playing`;
+    };
+    setInterval(() => {
+      const entries = [...mediaCache.values()];
+      panel.textContent = [
+        line("hero", [heroMedia]), line("strip", [...document.querySelectorAll(".tile-img video")]),
+        line("cards", [...document.querySelectorAll(".ccard-media video")]),
+        `files: ${entries.length} · ${entries.filter((e) => e.url && e.url.startsWith("blob:")).length} blob · ${entries.filter((e) => e.url && !e.url.startsWith("blob:")).length} fallback · ${entries.filter((e) => !e.url).length} pending`,
+        `strip visible ${strip.visible} · reduced motion ${motion.matches} · refused ${refused.size}`,
+        ...errors.slice(-4)
+      ].join("\n");
+    }, 500);
+  }
+
+  showMore(FIRST);
+
+  function syncVisibility() {
+    syncHero();
+    if (document.hidden) live.forEach((state) => state.video && state.video.pause());
+    else {
+      live.forEach((state) => state.video && requestPlayback(state.video));
+      wake();
+    }
+  }
+  document.addEventListener("visibilitychange", syncVisibility);
+  motion.addEventListener("change", syncVisibility);
+  if (observer) observer.observe(film);
+  else {
+    let visibilityRequest = null;
+    const refresh = () => {
+      if (visibilityRequest !== null) return;
+      visibilityRequest = requestAnimationFrame(() => { visibilityRequest = null; syncVisibility(); });
+    };
+    window.addEventListener("scroll", refresh, {passive: true});
+    window.addEventListener("resize", refresh);
+  }
+
+  // Overview video: fetched whole on the first click (no byte-range requests), then played from a blob: URL with native controls.
+  const intro = $("intro-video");
+  const introPlay = $("intro-play");
+  const introLabel = $("intro-label");
+  const introTime = $("intro-time");
+  const introBar = $("intro-progress");
+  const INTRO = "static/intro/DualPAG_intro.mp4";
+  introPlay.addEventListener("click", async () => {
+    introPlay.disabled = true;
+    introLabel.textContent = "Loading";
+    introTime.textContent = "";
+    introBar.hidden = false;
+    let url = INTRO;
+    try {
+      const response = await fetch(INTRO);
+      if (!response.ok) throw new Error(String(response.status));
+      const total = Number(response.headers.get("content-length")) || 0;
+      let blob;
+      if (response.body && total) {
+        const reader = response.body.getReader();
+        const parts = [];
+        let got = 0;
+        for (;;) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          parts.push(value);
+          got += value.length;
+          introBar.style.setProperty("--p", Math.min(1, got / total));
+          introTime.textContent = Math.round(100 * Math.min(1, got / total)) + "%";
+        }
+        blob = new Blob(parts, {type: "video/mp4"});
+      } else {
+        blob = await response.blob();
+      }
+      url = URL.createObjectURL(blob.type ? blob : new Blob([blob], {type: "video/mp4"}));
+    } catch (_) { /* fall back to the plain file path */ }
+    intro.src = url;
+    intro.controls = true;
+    introPlay.hidden = true;
+    introBar.hidden = true;
+    const started = intro.play();
+    if (started) started.catch(() => {});
+  });
+
+  const copy = $("copy-bib");
+  let copyTimer;
+  copy.addEventListener("click", async () => {
+    const bib = $("bib-text");
+    try {
+      await navigator.clipboard.writeText(bib.textContent);
+      copy.textContent = "Copied";
+    } catch (_) {
+      const range = document.createRange();
+      range.selectNodeContents(bib);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = "Selected";
+    }
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1600);
+  });
+
+  heroPrevious.disabled = heroNext.disabled = HERO.length < 2;
+  selectExample(0);
+})();
+</script>
+
+</body>
+</html>
